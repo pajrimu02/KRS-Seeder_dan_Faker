@@ -29,12 +29,23 @@ class DosenController extends Controller
      */
     public function store(Request $request)
     {
-        Dosen::create([
-            'nama' => $request->nama,
-            'nidn' => $request->nidn
-        ]);
+         $request->validate([
+        'nama' => 'required|min:3',
+        'nidn' => 'required|digits:10|unique:dosens,nidn'
+    ], [
+        'nama.required' => 'Nama wajib diisi',
+        'nidn.required' => 'NIDN wajib diisi',
+        'nidn.digits' => 'NIDN harus 10 digit',
+        'nidn.unique' => 'NIDN sudah digunakan'
+    ]);
 
-        return redirect()->route('dosen.index');
+    Dosen::create([
+        'nama' => $request->nama,
+        'nidn' => $request->nidn
+    ]);
+
+    return redirect()->route('dosen.index')
+        ->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -59,7 +70,18 @@ class DosenController extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $nidn)
-    {
+        {
+            $request->validate([
+        'nama' => 'required|min:3',
+        'nidn' => 'required|digits:10|unique:dosens,nidn'
+        ], [
+        'nama.required' => 'Nama wajib diisi',
+        'nama.min' => 'Nama minimal 3 karakter',
+
+        'nidn.required' => 'NIDN wajib diisi',
+        'nidn.digits' => 'NIDN harus 10 digit',
+        'nidn.unique' => 'NIDN sudah digunakan',
+        ]);
         $dosen = Dosen::where('nidn', $nidn)->firstOrFail();
         $dosen->update([
             'nama' => $request->nama,

@@ -11,31 +11,42 @@
             </div>
         @endif
     </div>
+    
 
     <!-- FORM -->
     <div class="col-md-4">
         <div class="card p-3">
             <h5>Form Dosen</h5>
 
-            <form action="{{ isset($edit) ? route('dosen.update', $edit->id) : route('dosen.store') }}" method="POST">
-    @csrf
+        <form action="{{ isset($edit) ? route('dosen.update', $edit->id) : route('dosen.store') }}" method="POST">
+            @csrf
 
-    @if(isset($edit))
-        @method('PUT')
-    @endif
+            @if(isset($edit))
+                @method('PUT')
+            @endif
 
-    <input type="text" class="form-control mb-2" name="nama"
-           value="{{ isset($edit) ? $edit->nama : '' }}"
-           placeholder="Nama Dosen">
+            <input type="text" name="nama"
+            class="form-control mb-2 @error('nama') is-invalid @enderror"
+            value="{{ old('nama', isset($edit) ? $edit->nama : '') }}"
+            placeholder="Nama Dosen">
 
-    <input type="text" class="form-control mb-2" name="nidn"
-           value="{{ isset($edit) ? $edit->nidn : '' }}"
-           placeholder="NIDN">
+            @error('nama')
+            <div class="text-danger">{{ $message }}</div>
+            @enderror
 
-    <button class="btn btn-primary w-100">
-        {{ isset($edit) ? 'Update' : 'Simpan' }}
-    </button>
-</form>
+            <input type="text" name="nidn"
+            class="form-control mb-2 @error('nidn') is-invalid @enderror"
+            value="{{ old('nidn', isset($edit) ? $edit->nidn : '') }}"
+            placeholder="NIDN">
+
+            @error('nidn')
+            <div class="text-danger">{{ $message }}</div>
+            @enderror
+
+            <button class="btn btn-primary w-100">
+                {{ isset($edit) ? 'Update' : 'Simpan' }}
+            </button>
+        </form>
         </div>
     </div>
 

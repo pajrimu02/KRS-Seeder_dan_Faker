@@ -37,13 +37,27 @@ class MahasiswaController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'npm' => 'required|digits:10|unique:mahasiswas,npm',
+            'nidn' => 'required|digits:10|exists:dosens,nidn',
+            'nama' => 'required|min:3'
+        ], [
+            'npm.required' => 'NPM wajib diisi',
+            'npm.digits' => 'NPM harus 10 digit',
+            'npm.unique' => 'NPM sudah digunakan',
+            'nidn.required' => 'NIDN wajib diisi',
+            'nidn.digits' => 'NIDN harus 10 digit',
+            'nidn.exists' => 'NIDN tidak ditemukan',
+            'nama.required' => 'Nama wajib diisi'
+        ]);
+
         Mahasiswa::create([
             'npm' => $request->npm,
             'nidn' => $request->nidn,
             'nama' => $request->nama
         ]);
 
-        return redirect()->route('mahasiswa.index')->with('success', 'Data berhasil ditambahkan');  
+        return redirect()->route('mahasiswa.index')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -70,14 +84,20 @@ class MahasiswaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $mhs = Mahasiswa::where('npm', $id)->firstOrFail();
-        $mhs->update([
-            'npm' => $request->npm,
-            'nidn' => $request->nidn,
-            'nama' => $request->nama
+        $request->validate([
+            'npm' => 'required|digits:10|unique:mahasiswas,npm,' . $id . ',npm',
+            'nidn' => 'required|digits:10|exists:dosens,nidn',
+            'nama' => 'required|min:3'
+        ], [
+            'npm.required' => 'NPM wajib diisi',
+            'npm.digits' => 'NPM harus 10 digit',
+            'npm.unique' => 'NPM sudah digunakan',
+            'nidn.required' => 'NIDN wajib diisi',
+            'nidn.digits' => 'NIDN harus 10 digit',
+            'nidn.exists' => 'NIDN tidak ditemukan',
+            'nama.required' => 'Nama wajib diisi'
         ]);
-
-        return redirect()->route('mahasiswa.index')->with('success', 'Data berhasil diupdate');
+        return redirect()->route('mahasiswa.index')->with('success', 'Data berhasil diubah');
     }
 
     /**
