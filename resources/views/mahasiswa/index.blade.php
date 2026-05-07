@@ -79,6 +79,8 @@
                         <td>{{ $m->nama }}</td>
                         <td>{{ $m->nidn }}</td>
                         <td>
+                            <a href="{{ route('mahasiswa.show', $m->npm) }}" class="btn btn-info btn-sm">Detail</a>
+                            
                             <a href="{{ route('mahasiswa.edit', $m->npm) }}" class="btn btn-warning btn-sm">Edit</a>
 
                             <form action="{{ route('mahasiswa.destroy', $m->npm) }}" method="POST" style="display:inline;">

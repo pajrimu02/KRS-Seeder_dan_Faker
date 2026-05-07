@@ -65,7 +65,8 @@ class MahasiswaController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $mahasiswa = Mahasiswa::where('npm', $id)->firstOrFail();
+        return view('mahasiswa.show', compact('mahasiswa'));
     }
 
     /**
