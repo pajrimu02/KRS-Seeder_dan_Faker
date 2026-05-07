@@ -49,7 +49,8 @@ class MatakuliahController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $matakuliah = Matakuliah::where('kode_matakuliah', $id)->firstOrFail();
+        return view('matakuliah.show', compact('matakuliah'));
     }
 
     /**

@@ -73,6 +73,7 @@
                         <td>{{ $m->nama_matakuliah }}</td>
                         <td>{{ $m->sks }}</td>
                         <td>
+                            <a href="{{ route('matakuliah.show', $m->kode_matakuliah) }}" class="btn btn-info btn-sm">Detail</a>
                             <a href="{{ route('matakuliah.edit', $m->kode_matakuliah) }}" class="btn btn-warning btn-sm">Edit</a>
 
                             <form action="{{ route('matakuliah.destroy', $m->kode_matakuliah) }}" method="POST" style="display:inline;">
