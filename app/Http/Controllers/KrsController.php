@@ -50,7 +50,8 @@ class KrsController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $krs = krs::where('id', $id)->firstOrFail();
+        return view('krs.show', compact('krs'));
     }
 
     /**

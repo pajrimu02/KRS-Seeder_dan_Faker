@@ -70,6 +70,8 @@
                         <td>{{ $k->mahasiswa->nama ?? '-' }}</td>
                         <td>{{ $k->matakuliah->nama_matakuliah ?? '-' }}</td>
                         <td>
+                            <a href="{{route ('krs.show', $k->id)}}" class="btn btn-info btn-sm">Detail</a>
+                            
                             <a href="{{ route('krs.edit', $k->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
                             <form action="{{ route('krs.destroy', $k->id) }}" method="POST" style="display:inline;">

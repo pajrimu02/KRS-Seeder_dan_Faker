@@ -39,25 +39,25 @@
                     <ul class="dropdown-menu">
                         <li>
                         <a class="dropdown-item {{ request()->is('dosen*') ? 'active-dropdown' : '' }}" href="/dosen">
-                            Dosen
+                            DOSEN
                         </a>
                     </li>
 
                     <li>
                         <a class="dropdown-item {{ request()->is('mahasiswa*') ? 'active-dropdown' : '' }}" href="/mahasiswa">
-                            Mahasiswa
+                            MAHASISWA
                         </a>
                     </li>
 
                     <li>
                         <a class="dropdown-item {{ request()->is('matakuliah*') ? 'active-dropdown' : '' }}" href="/matakuliah">
-                            Matakuliah
+                            MATAKULIAH
                         </a>
                     </li>
 
                     <li>
                         <a class="dropdown-item {{ request()->is('jadwal*') ? 'active-dropdown' : '' }}" href="/jadwal">
-                            Jadwal
+                            JADWAL
                         </a>
                     </li>
 
@@ -104,7 +104,7 @@
     bottom: 0;
     width: 0;
     height: 2px;
-    background: black;
+    background: rgb(255, 255, 255);
     transition: 0.3s ease;
 }
 
