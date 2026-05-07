@@ -53,7 +53,8 @@ class DosenController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $dosen = Dosen::where('nidn', $id)->firstOrFail();
+        return view('dosen.show', compact('dosen'));
     }
 
     /**

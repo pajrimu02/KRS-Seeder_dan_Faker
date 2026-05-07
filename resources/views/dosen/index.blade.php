@@ -72,8 +72,12 @@
                     <td>{{ $d->nama }}</td>
                     <td>{{ $d->nidn }}</td>
                     <td>
+                        <a href="{{ route('dosen.show', $d->nidn) }}" class="btn btn-info btn-sm">
+                            Detail
+                        </a>
                         
                         <a href="{{ route('dosen.edit', ['dosen' => $d->nidn]) }}" class="btn btn-warning btn-sm">Edit</a>
+                        
                         <form action="{{ route('dosen.destroy', ['dosen' => $d->nidn]) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
