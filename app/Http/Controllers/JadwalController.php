@@ -49,7 +49,8 @@ class JadwalController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $jadwal = Jadwal::where('id', $id)->firstOrFail();
+        return view('jadwal.show', compact('jadwal'));
     }
 
     /**
