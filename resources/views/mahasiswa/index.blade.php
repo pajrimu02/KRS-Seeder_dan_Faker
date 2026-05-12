@@ -24,23 +24,39 @@
                     @method('PUT')
                 @endif
 
-                <input type="text" class="form-control mb-2" name="npm"
-                    value="{{ isset($edit) ? $edit->npm : '' }}"
+                <input type="text"
+                    name="npm"
+                    class="form-control mb-2 @error('npm') is-invalid @enderror"
+                    value="{{ old('npm', isset($edit) ? $edit->npm : '') }}"
                     placeholder="NPM">
 
-                <input type="text" class="form-control mb-2" name="nama"
-                    value="{{ isset($edit) ? $edit->nama : '' }}"
+                @error('npm')
+                <div class="text-danger">{{ $message }}</div>
+                @enderror
+
+                <input type="text"
+                    name="nama"
+                    class="form-control mb-2 @error('nama') is-invalid @enderror"
+                    value="{{ old('nama', isset($edit) ? $edit->nama : '') }}"
                     placeholder="Nama Mahasiswa">
 
-                <select name="nidn" class="form-control mb-2">
+                @error('nama')
+                <div class="text-danger">{{ $message }}</div>
+                @enderror
+
+                <select name="nidn" class="form-control mb-2 @error('nidn') is-invalid @enderror">
                     <option value="">-- Pilih Dosen --</option>
                     @foreach($dosen as $d)
                         <option value="{{ $d->nidn }}"
-                            {{ isset($edit) && $edit->nidn == $d->nidn ? 'selected' : '' }}>
+                            {{ old('nidn', isset($edit) ? $edit->nidn : '') == $d->nidn ? 'selected' : '' }}>
                             {{ $d->nama }}
                         </option>
                     @endforeach
                 </select>
+
+                @error('nidn')
+                <div class="text-danger">{{ $message }}</div>
+                @enderror
 
                 <button class="btn btn-primary w-100">
                     {{ isset($edit) ? 'Update' : 'Simpan' }}

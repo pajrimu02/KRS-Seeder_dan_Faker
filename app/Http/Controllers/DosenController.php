@@ -72,7 +72,7 @@ class DosenController extends Controller
      */
     public function update(Request $request, string $nidn)
         {
-            $request->validate([
+        $request->validate([
         'nama' => 'required|min:3',
         'nidn' => 'required|digits:10|unique:dosens,nidn'
         ], [

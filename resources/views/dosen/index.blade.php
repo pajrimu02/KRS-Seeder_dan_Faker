@@ -10,8 +10,6 @@
                 {{ session('success') }}
             </div>
         @endif
-    </div>
-    
 
     <!-- FORM -->
     <div class="col-md-4">

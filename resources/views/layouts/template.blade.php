@@ -33,7 +33,7 @@
                 <!-- DROPDOWN -->
                 <li class="nav-item dropdown fw-bold">
                     <a class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown">
-                        Data Master
+                        Data Universitas
                     </a>
 
                     <ul class="dropdown-menu">

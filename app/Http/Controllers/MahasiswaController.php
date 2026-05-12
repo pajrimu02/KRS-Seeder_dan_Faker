@@ -38,17 +38,19 @@ class MahasiswaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'npm' => 'required|digits:10|unique:mahasiswas,npm',
-            'nidn' => 'required|digits:10|exists:dosens,nidn',
+            'npm' => 'required|digits:10|unique:mahasiswa,npm',
+            'nidn' => 'required|exists:dosens,nidn',
             'nama' => 'required|min:3'
         ], [
             'npm.required' => 'NPM wajib diisi',
             'npm.digits' => 'NPM harus 10 digit',
             'npm.unique' => 'NPM sudah digunakan',
-            'nidn.required' => 'NIDN wajib diisi',
-            'nidn.digits' => 'NIDN harus 10 digit',
-            'nidn.exists' => 'NIDN tidak ditemukan',
-            'nama.required' => 'Nama wajib diisi'
+
+            'nidn.required' => 'Dosen wajib dipilih',
+            'nidn.exists' => 'Dosen tidak ditemukan',
+
+            'nama.required' => 'Nama wajib diisi',
+            'nama.min' => 'Nama minimal 3 karakter'
         ]);
 
         Mahasiswa::create([
@@ -89,14 +91,6 @@ class MahasiswaController extends Controller
             'npm' => 'required|digits:10|unique:mahasiswas,npm,' . $id . ',npm',
             'nidn' => 'required|digits:10|exists:dosens,nidn',
             'nama' => 'required|min:3'
-        ], [
-            'npm.required' => 'NPM wajib diisi',
-            'npm.digits' => 'NPM harus 10 digit',
-            'npm.unique' => 'NPM sudah digunakan',
-            'nidn.required' => 'NIDN wajib diisi',
-            'nidn.digits' => 'NIDN harus 10 digit',
-            'nidn.exists' => 'NIDN tidak ditemukan',
-            'nama.required' => 'Nama wajib diisi'
         ]);
         return redirect()->route('mahasiswa.index')->with('success', 'Data berhasil diubah');
     }
