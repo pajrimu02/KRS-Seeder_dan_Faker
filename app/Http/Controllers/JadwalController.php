@@ -33,15 +33,28 @@ class JadwalController extends Controller
      */
     public function store(Request $request)
     {
-        Jadwal::create([
+        $request->validate([
+            'nidn' => 'required',
+            'kode_matakuliah' => 'required',
+            'kelas' => 'required',
+            'hari' => 'required',
+            'jam' => 'required'
+        ],
+        [
+            'nidn.required' => 'NIDN wajib diisi',
+            'kode_matakuliah.required' => 'Kode Matakuliah wajib diisi',
+            'kelas.required' => 'Kelas wajib diisi',
+            'hari.required' => 'Hari wajib diisi',
+            'jam.required' => 'Jam wajib diisi'
+        ]);
+
+        return Jadwal::create([
             'nidn' => $request->nidn,
             'kode_matakuliah' => $request->kode_matakuliah,
             'kelas' => $request->kelas,
             'hari' => $request->hari,
             'jam' => $request->jam
-        ]);
-
-        return redirect()->route('jadwal.index')->with('success', 'Data berhasil ditambahkan');
+        ]) ? redirect()->route('jadwal.index')->with('success', 'Data berhasil ditambahkan') : redirect()->route('jadwal.index')->with('error', 'Data gagal ditambahkan');
     }
 
     /**
@@ -75,6 +88,7 @@ class JadwalController extends Controller
         $jadwal->update([
             'nidn' => $request->nidn,
             'kode_matakuliah' => $request->kode_matakuliah,
+            'kelas' => $request->kelas,
             'hari' => $request->hari,
             'jam' => $request->jam
         ]);

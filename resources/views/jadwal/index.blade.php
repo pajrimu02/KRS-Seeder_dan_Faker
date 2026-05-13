@@ -27,6 +27,9 @@
                         </option>
                     @endforeach
                 </select>
+                @error('kode_matakuliah')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
 
                 <select name="nidn" class="form-control mb-2">
                     <option value="">-- Pilih Dosen --</option>
@@ -36,13 +39,22 @@
                         </option>
                     @endforeach
                 </select>
+                @error('nidn')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
 
                 <input type="text" name="kelas" class="form-control mb-2" placeholder="Kelas (A/B)">
-
+                    @error('kelas')
+                        <small class="text-danger">{{ $message }}</small>   
+                    @enderror
                 <input type="text" name="hari" class="form-control mb-2" placeholder="Hari">
-
+                    @error('hari')
+                        <small class="text-danger">{{ $message }}</small>   
+                    @enderror
                 <input type="time" name="jam" class="form-control mb-2">
-
+                    @error('jam')
+                        <small class="text-danger">{{ $message }}</small>   
+                    @enderror
                 <button class="btn btn-primary w-100">Simpan</button>
             </form>
         </div>

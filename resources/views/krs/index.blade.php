@@ -27,6 +27,9 @@
                         </option>
                     @endforeach
                 </select>
+                @error('npm')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
 
                 <select name="kode_matakuliah" class="form-control mb-2">
                     <option value="">-- Pilih Matakuliah --</option>
@@ -36,7 +39,9 @@
                         </option>
                     @endforeach
                 </select>
-
+                @error('kode_matakuliah')
+                    <small class="text-danger">{{ $message }}</small>   
+                @enderror
                 <button class="btn btn-primary w-100">Ambil</button>
             </form>
         </div>

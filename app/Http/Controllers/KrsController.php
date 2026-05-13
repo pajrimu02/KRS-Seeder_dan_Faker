@@ -37,6 +37,10 @@ class KrsController extends Controller
         request()->validate([
             'npm' => 'required',
             'kode_matakuliah' => 'required'
+        ],
+        [
+            'npm.required' => 'NPM wajib diisi',
+            'kode_matakuliah.required' => 'Kode Matakuliah wajib diisi'
         ]);
         krs::create([
             'npm' => $request->npm,
