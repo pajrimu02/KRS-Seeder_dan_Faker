@@ -27,14 +27,23 @@
                 <input type="text" class="form-control mb-2" name="kode_matakuliah"
                     value="{{ isset($edit) ? $edit->kode_matakuliah : '' }}"
                     placeholder="Kode Matakuliah">
+                    @error('kode_matakuliah')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
                 <input type="text" class="form-control mb-2" name="nama_matakuliah"
                     value="{{ isset($edit) ? $edit->nama_matakuliah : '' }}"
                     placeholder="Nama Matakuliah">
+                    @error('nama_matakuliah')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
                 <input type="number" class="form-control mb-2" name="sks"
                     value="{{ isset($edit) ? $edit->sks : '' }}"
                     placeholder="SKS">
+                    @error('sks')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
 
                 <button class="btn btn-primary w-100">
                     {{ isset($edit) ? 'Update' : 'Simpan' }}

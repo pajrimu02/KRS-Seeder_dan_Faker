@@ -34,14 +34,22 @@ class MatakuliahController extends Controller
      */
     public function store(Request $request)
     {
-            Matakuliah::create([
-            'kode_matakuliah' => $request->kode_matakuliah,
-            'nama_matakuliah' => $request->nama_matakuliah,
-            'sks' => $request->sks,
-        ]);
+            $request->validate([
+                'kode_matakuliah' => 'required|unique:matakuliah,kode_matakuliah',
+                'nama_matakuliah' => 'required|min:3',
+                'sks' => 'required|integer|min:1|max:6',
+            ], [
+                'kode_matakuliah.required' => 'Kode matakuliah wajib diisi',
+                'kode_matakuliah.unique' => 'Kode matakuliah sudah digunakan',
 
-        return redirect()->route('matakuliah.index')
-            ->with('success', 'Data berhasil ditambahkan');
+                'nama_matakuliah.required' => 'Nama matakuliah wajib diisi',
+                'nama_matakuliah.min' => 'Nama matakuliah minimal 3 karakter',
+
+                'sks.required' => 'SKS wajib diisi',
+                'sks.integer' => 'SKS harus berupa angka',
+                'sks.min' => 'SKS minimal 1',
+                'sks.max' => 'SKS maksimal 6',
+            ]);
     }
 
     /**
